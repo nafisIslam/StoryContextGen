@@ -1,0 +1,9 @@
+{
+  "folders": [
+    { "path": "Functions/crm-reporting" },
+    { "path": "MatrixWeb/src/Matrix.API.ComponentTests" },
+    { "path": "MatrixWeb/src/Matrix.API" },
+    { "path": "MatrixWeb/src/Matrix.Monarch" },
+    { "path": "MatrixWeb/src/Matrix.Reports" }
+  ]
+}
