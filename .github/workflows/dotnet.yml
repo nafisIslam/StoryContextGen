@@ -25,8 +25,8 @@ jobs:
       run: dotnet build --no-restore
 
     - name: Publish
-      run: dotnet publish --configuration Release --no-build --output ./publish
-
+      run: dotnet publish ./src/StoryContextGen/StoryContextGen.csproj -c Release --no-build -o ./publish
+    
     - name: Upload publish artifact
       uses: actions/upload-artifact@v4
       with:
