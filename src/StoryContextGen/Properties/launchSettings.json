@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "StoryContextGen": {
+      "commandName": "Project",
+      "commandLineArgs": "\"D:\\StoryContextGen\\story-woms.json\""
+    }
+  }
+}

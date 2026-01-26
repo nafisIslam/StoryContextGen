@@ -1,6 +1,7 @@
 {
+  "repoRoot": "D:/Matrix-v2" ,
   "folders": [
-    { "path": "Functions/crm-reporting" },
+    { "path": "Functions/woms-proposal" },
     { "path": "MatrixWeb/src/Matrix.API.ComponentTests" },
     { "path": "MatrixWeb/src/Matrix.API" },
     { "path": "MatrixWeb/src/Matrix.Monarch" },
