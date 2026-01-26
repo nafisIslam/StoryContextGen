@@ -24,12 +24,11 @@ jobs:
     - name: Build (Release)
       run: dotnet build -c Release --no-restore
     
-    - name: Publish (Release)
-      run: dotnet publish ./src/StoryContextGen/StoryContextGen.csproj -c Release --no-build -o ./publish
+    - name: Publish Windows exe
+      run: dotnet publish ./src/StoryContextGen/StoryContextGen.csproj -c Release -r win-x64 --self-contained false -o ./publish-win
     
-    - name: Upload publish artifact
+    - name: Upload Windows artifact
       uses: actions/upload-artifact@v4
       with:
-        name: StoryContextGen-publish
-        path: ./publish
-        if-no-files-found: error
+        name: StoryContextGen-win-x64
+        path: ./publish-win
