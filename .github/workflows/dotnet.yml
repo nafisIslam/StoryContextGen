@@ -20,16 +20,16 @@ jobs:
         
     - name: Restore dependencies
       run: dotnet restore
-      
-    - name: Build
-      run: dotnet build --no-restore
-
-    - name: Publish
+    
+    - name: Build (Release)
+      run: dotnet build -c Release --no-restore
+    
+    - name: Publish (Release)
       run: dotnet publish ./src/StoryContextGen/StoryContextGen.csproj -c Release --no-build -o ./publish
     
     - name: Upload publish artifact
       uses: actions/upload-artifact@v4
       with:
-        name: app-publish
+        name: StoryContextGen-publish
         path: ./publish
         if-no-files-found: error
