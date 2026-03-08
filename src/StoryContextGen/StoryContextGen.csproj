@@ -5,11 +5,7 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <AssemblyName>story-context-gen</AssemblyName>
   </PropertyGroup>
-
-  <ItemGroup>
-    <Compile Remove="StoryContextGen.Tests\**\*.cs" />
-    <None Remove="StoryContextGen.Tests\**\*" />
-  </ItemGroup>
 
 </Project>

@@ -2,31 +2,32 @@ name: .NET
 
 on:
   push:
-    branches: [ "master" ]
+    branches: [ "master", "develop" ]
   pull_request:
     branches: [ "master" ]
+  workflow_dispatch:
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
 
     steps:
     - uses: actions/checkout@v4
+
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: 8.0.x
-        
+
     - name: Restore dependencies
-      run: dotnet restore
-    
+      run: dotnet restore ./src/StoryContextGen/StoryContextGen.csproj
+
     - name: Build (Release)
-      run: dotnet build -c Release --no-restore
-    
+      run: dotnet build ./src/StoryContextGen/StoryContextGen.csproj -c Release --no-restore
+
     - name: Publish Windows exe
-      run: dotnet publish ./src/StoryContextGen/StoryContextGen.csproj -c Release -r win-x64 --self-contained false -o ./publish-win
-    
+      run: dotnet publish ./src/StoryContextGen/StoryContextGen.csproj -c Release -r win-x64 --self-contained true -o ./publish-win -p:PublishSingleFile=true
+
     - name: Upload Windows artifact
       uses: actions/upload-artifact@v4
       with:
